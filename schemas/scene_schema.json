@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bohoa96tb/nga-re-sai-lam-playbook/schemas/scene_schema.json",
+  "title": "Ngã Rẽ Sai Lầm — Episode Script Schema (v2 & v3)",
+  "description": "Cấu trúc JSON chuẩn cho file kịch bản tập (ví dụ tap01_scenes.json, tap02_scenes.json) tương thích pipeline v2 và v3.",
+  "type": "object",
+  "required": ["title", "fps", "bgm", "voices", "scenes"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Tiêu đề tập phát sóng."
+    },
+    "channel": {
+      "type": "string",
+      "default": "Ngã Rẽ Sai Lầm"
+    },
+    "fps": {
+      "type": "integer",
+      "const": 24,
+      "description": "Khung hình chuẩn khóa cứng ở 24fps CFR."
+    },
+    "bgm": {
+      "type": "string",
+      "description": "Tên file nhạc nền CC0 trong assets/audio/ (ví dụ bgm_cang_thang_tram.mp3)."
+    },
+    "disclaimer": {
+      "type": "object",
+      "properties": {
+        "duration_sec": { "type": "number" },
+        "text": { "type": "string" }
+      }
+    },
+    "voices": {
+      "type": "object",
+      "description": "Bảng ánh xạ vai -> tên giọng preset chính xác trong VieNeu-TTS v3 Turbo list_preset_voices().",
+      "additionalProperties": { "type": "string" },
+      "required": ["narrator"]
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "bg", "shot", "characters", "speaker", "voice", "text"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^s[0-9]{3}$",
+            "description": "Mã cảnh tăng dần (s001, s002, ...)."
+          },
+          "bg": {
+            "type": "string",
+            "description": "Mã bối cảnh khớp file assets/backgrounds/<bg>.png."
+          },
+          "shot": {
+            "type": "string",
+            "enum": ["toan_canh", "trung_canh", "can_mat"],
+            "description": "Cỡ cảnh máy quay."
+          },
+          "characters": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["id", "pos", "emotion"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Mã nhân vật khớp thư mục assets/characters/<id>/."
+                },
+                "pos": {
+                  "type": "string",
+                  "enum": ["left", "center", "right"]
+                },
+                "emotion": {
+                  "type": "string",
+                  "enum": ["binh_thuong", "soc", "buon", "vui"],
+                  "description": "Biểu cảm mắt khớp file eyes_<emotion>.png."
+                }
+              }
+            }
+          },
+          "speaker": {
+            "type": ["string", "null"],
+            "description": "Mã nhân vật đang nói (nhép miệng theo Rhubarb). Đặt null khi là lời dẫn chuyện hoặc giọng qua điện thoại."
+          },
+          "voice": {
+            "type": "string",
+            "description": "Tên giọng preset VieNeu-TTS v3 Turbo chính xác."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Lời thoại tiếng Việt của cảnh."
+          },
+          "time_stamp": {
+            "type": ["string", "null"],
+            "description": "[v3] Mốc thời gian hiển thị 2.8s đầu cảnh góc trên trái (ví dụ '16:45 — CHIỀU THỨ SÁU')."
+          },
+          "sfx": {
+            "type": ["string", "null"],
+            "description": "[v3] Tên hiệu ứng âm thanh ngắn trong assets/sfx/ chèn đầu cảnh (ví dụ 'sfx_radio_intro', 'sfx_boom_twist')."
+          },
+          "ambience": {
+            "type": ["string", "null"],
+            "description": "[v3 tùy chọn] Ghi đè lớp ambience mặc định theo bối cảnh."
+          }
+        }
+      }
+    }
+  }
+}

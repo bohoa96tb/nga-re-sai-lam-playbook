@@ -1,0 +1,34 @@
+# Secrets & Environment
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+temp_share_info.json
+
+# Media, Cache & Render Outputs
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.zip
+cache/
+assets/
+output_*
+metrics_*.json
+
+# Runtime & Dependencies
+venv/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+remotion_app/.bundle/
+tools/
+.DS_Store
+Thumbs.db
