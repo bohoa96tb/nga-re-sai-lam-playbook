@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bohoa96tb/nga-re-sai-lam-playbook/schemas/scene_schema.json",
-  "title": "Ngã Rẽ Sai Lầm — Episode Script Schema (v2 & v3)",
-  "description": "Cấu trúc JSON chuẩn cho file kịch bản tập (ví dụ tap01_scenes.json, tap02_scenes.json) tương thích pipeline v2 và v3.",
+  "title": "Ngã Rẽ Sai Lầm — Episode Script Schema (v2, v3 & v4.2)",
+  "description": "Cấu trúc JSON chuẩn cho file kịch bản tập (ví dụ tap01_scenes.json, tap02_scenes.json) tương thích pipeline v2, v3 và chuẩn kịch bản/QA v4.2.",
   "type": "object",
   "required": ["title", "fps", "bgm", "voices", "scenes"],
   "properties": {
@@ -88,10 +88,48 @@
             "type": "string",
             "description": "Tên giọng preset VieNeu-TTS v3 Turbo chính xác."
           },
+          "voice_pitch_profile": {
+            "type": ["string", "null"],
+            "enum": [
+              "nv_nu_ban",
+              "nv_me_trung_nien",
+              "nv_chi_moi_gioi",
+              "nv_hang_xom",
+              "nv_em_gai_tre",
+              null
+            ],
+            "description": "[v4.2] Cấu hình pitch-shift từ giọng gốc Trúc Ly cho nhiều vai nữ (áp dụng cả khi speaker là null cho thoại ngoài hình/điện thoại)."
+          },
           "text": {
             "type": "string",
-            "minLength": 1,
-            "description": "Lời thoại tiếng Việt của cảnh."
+            "description": "Lời thoại tiếng Việt hiển thị trên phụ đề (được phép rỗng khi silent=true)."
+          },
+          "tts_text": {
+            "type": ["string", "null"],
+            "description": "[v4.2] Bản thoại dành riêng cho VieNeu-TTS (có dấu ba chấm '…', dấu phẩy nhịp thở, phiên âm tên riêng nước ngoài như 'Xa-tô')."
+          },
+          "pause_after_sec": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 5.0,
+            "description": "[v4.2] Nhịp ngắt nghỉ sau cảnh theo hệ thống 5 tầng (0.3-0.4s | 0.45-0.6s | 0.8-1.4s | 1.5-2.2s | 2.5-4.0s). Cấm để phẳng 0.5s."
+          },
+          "bgm": {
+            "type": ["string", "null"],
+            "description": "[v4.2] Ghi đè nhạc nền theo cảnh; đặt null để kích hoạt BGM Drop tạo khoảng lặng cảm xúc."
+          },
+          "silent": {
+            "type": "boolean",
+            "default": false,
+            "description": "[v4.2] Cảnh câm / màn đen im lặng — ẩn hoàn toàn hộp phụ đề rỗng."
+          },
+          "night_overlay": {
+            "type": "boolean",
+            "description": "[v4.2] Phủ tông đêm nhất quán trên các scene liền kề trong cùng phân đoạn đêm."
+          },
+          "rain_overlay": {
+            "type": "boolean",
+            "description": "[v4.2] Hiệu ứng mưa SVG (chỉ bật cho bối cảnh ngoài trời, cấm bật trong phòng kín)."
           },
           "time_stamp": {
             "type": ["string", "null"],

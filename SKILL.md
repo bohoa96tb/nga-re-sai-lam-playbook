@@ -127,3 +127,62 @@ Các tính năng v3 đã được thiết kế và chạy thử thành công tr�
   - **Auto-Blink:** Chớp mắt 3 frame @ 24fps mỗi 3.5–5.0 giây theo chu kỳ giả ngẫu nhiên cố định (`sceneId + charId`), neo đúng tâm dọc Y% đo tự động từ kênh alpha của từng nhân vật.
   - **Vignette & Mưa đêm nhẹ:** Phủ vignette mờ nhẹ cho mọi cảnh; thêm lớp mưa chéo SVG (`opacity: 0.14`) cho cảnh đêm ngoài trời.
   - **Thẻ mốc thời gian (`time_stamp`):** Khung hồ sơ tối bán trong suốt góc trên trái, hiển thị 2.8 giây đầu cảnh ở các mốc chuyển giai đoạn.
+
+---
+
+## 8. Quy Chuẩn Viết Kịch Bản, Nhịp Ngắt Nghỉ 5 Tầng & QA Tiền Kỳ (v4.2) `[LOCKED]`
+
+Bộ quy tắc v4.2 áp dụng bắt buộc cho toàn bộ khâu viết kịch bản, phân vai thoại, cấu hình JSON và kiểm định tiền kỳ trước khi render từ các tập tiếp theo.
+
+### 8.1. Cấu trúc kể chuyện & Cảm xúc
+- **Ngôi kể & Định hướng:** Ngôi thứ 2 (*"Bạn..."*), hiệu ứng Domino, khai thác góc khuất nghề nghiệp / môi trường giới trẻ (du học sinh, tài chính, nghề nghiệp...), **100% YouTube Ad-Friendly** (không tục tĩu, không 18+, không bạo lực đẫm máu, không hướng dẫn hành vi sai phạm).
+- **Cold Open (`00:00–00:45`):** Mở thẳng bằng **1 chi tiết đời thường gây rùng mình / tò mò mạnh**, cắt vào **1 nhịp màn đen im lặng** rồi mới quay lại điểm khởi đầu câu chuyện.
+- **Chiều sâu nhân vật:** Nhân vật dẫn dụ / môi giới không viết 1 chiều; cần có quá khứ / vết sẹo hoặc vòng lặp *nạn nhân → người dẫn dụ*, kèm chi tiết đối xứng ở cuối tập.
+- **Kết thúc (Ending):**
+  - **BỎ hoàn toàn** đoạn kết giảng đạo và **KHÔNG đọc hotline / PSA bằng giọng nói** ở cuối video.
+  - Chốt bằng chi tiết hình ảnh / âm thanh ám ảnh + **khoảng lặng màn đen (`3.5s–4.0s`)**.
+  - Toàn bộ hotline hỗ trợ (ví dụ `110`, Đại sứ quán...) đưa sang **Mô tả YouTube** và **Comment ghim**.
+
+### 8.2. Hệ thống 5 tầng nhịp ngắt nghỉ `pause_after_sec` `[BẮT BUỘC — Cấm để phẳng 0.5s]`
+
+| Tầng | Khoảng `pause_after_sec` | Mục đích sử dụng |
+| :---: | :---: | :--- |
+| **Tầng 1** | `0.3–0.4s` | Thoại đối đáp căng thẳng, chất vấn nhanh (ping-pong) |
+| **Tầng 2** | `0.45–0.6s` | Dẫn chuyện và chuyển cảnh nhịp thường |
+| **Tầng 3** | `0.8–1.4s` | Nhịp lắng cảm xúc, chi tiết gợi mở, twist nhẹ |
+| **Tầng 4** | `1.5–2.2s` | Cú đánh tâm lý nặng, lộ sự thật, đổi mốc thời gian lớn |
+| **Tầng 5** | `2.5–4.0s` | Khoảng lặng đỉnh điểm (màn đen chuyển hồi, cú kết cuối tập) |
+
+### 8.3. Thoại, Nhịp thở TTS & Phiên âm VieNeu-TTS v3
+- Dùng dấu ba chấm (`…`) và dấu phẩy có chủ đích trong `tts_text` để tạo nhịp thở, ngập ngừng, run giọng tự nhiên.
+- **Thuần Việt hóa thuật ngữ nước ngoài:** Thay từ mượn khó nghe bằng tiếng Việt tự nhiên (ví dụ: `Nyukan` → `Cục Xuất nhập cảnh`, `Zairyu Card` → `thẻ ngoại kiều`, `pachinko` → `nợ cờ bạc`).
+- **Phiên âm tên riêng nước ngoài trong `tts_text`:** Giữ cách viết chuẩn ở `text` (phụ đề) nếu cần, nhưng phiên âm tiếng Việt dễ đọc ở `tts_text` (ví dụ: `Sato` → `Xa-tô`).
+- Tránh câu thoại quá cụt (1–2 âm tiết đứng lẻ) vì dễ gây rè đuôi ở TTS.
+
+### 8.4. Phân vai giọng (`voice_pitch_profile`) & BGM Drop chiến lược
+- Hỗ trợ `voice_pitch_profile` (pitch-shift từ giọng gốc `Trúc Ly` cho nhiều vai nữ khác nhau, áp dụng cả khi `speaker: null` cho thoại ngoài hình / điện thoại):
+
+| `voice_pitch_profile` | Hệ số `(pitch / speed)` | Vai diễn |
+| :--- | :---: | :--- |
+| `nv_nu_ban` | Mặc định (`1.00 / 1.00`) | Nhân vật nữ chính / bạn nữ |
+| `nv_me_trung_nien` | `0.92 / 1.03` | Mẹ / phụ nữ trung niên |
+| `nv_chi_moi_gioi` | `0.96 / 1.02` | Chị môi giới / đàn chị |
+| `nv_hang_xom` | `0.90 / 1.04` | Hàng xóm / người lớn tuổi |
+| `nv_em_gai_tre` | `1.06 / 0.96` | Em gái / nhân vật nữ trẻ |
+
+- **Vệ sinh metadata:** Dọn sạch `voice_map` trong file JSON kịch bản, không để key cũ hoặc key thừa không dùng tới.
+- **BGM Drop:** Chủ động đặt `"bgm": null` ở cấp cảnh tại những đoạn phơi bày sự thật trần trụi hoặc câu thoại lạnh sống lưng để tạo tương phản cảm xúc mạnh.
+
+### 8.5. Checklist QA Logic, Timeline & Hình ảnh trước khi render
+- **Toán học & Timeline:** Đối chiếu chặt mốc thời gian (tháng / năm / tuổi nhân vật), con số tiền nong / nợ nần, và logic tình tiết xuyên suốt đầu–cuối tập (tuyệt đối không tự mâu thuẫn).
+- **Liên tục `night_overlay`:** Không bật/tắt `night_overlay` loang lổ giữa các scene liền kề trong cùng một phân đoạn đêm (tránh nhấp nháy độ sáng).
+- **Hiệu ứng mưa SVG:** Chỉ bật trên bối cảnh ngoài trời, **cấm bật mưa rơi trong phòng kín**.
+- **Cảnh câm (`silent: true`):** Ẩn hoàn toàn hộp phụ đề rỗng.
+- **Visual QA Remotion:** Kiểm tra độ cao vùng chớp mắt của từng nhân vật (không đè lên tóc mái) và tránh dùng hiệu ứng giọt nước mắt (`expression: "buon"` / `emotion: "buon"`) trên nhân vật có tọa độ mắt cao hơn chuẩn nếu chưa cấu hình offset riêng.
+
+### 8.6. Quy chuẩn Thumbnail & Đóng gói YouTube
+- **Phong cách Thumbnail:** Ưu tiên **ảnh thực tế điện ảnh / phim tài liệu** (tăng CTR tốt hơn tranh 2D phẳng).
+- **Nội dung & Bố cục:**
+  - Gọi rõ tệp khán giả mục tiêu ngay từ cái nhìn đầu tiên.
+  - Chi tiết thực tế chuẩn xác (ví dụ: hộ chiếu Việt Nam màu xanh tím than, bối cảnh bản địa thật).
+  - Chữ to, tương phản cao, đọc rõ trên màn hình điện thoại; **tránh đặt chữ/chi tiết quan trọng ở góc phải dưới** (vị trí hiển thị thời lượng video của YouTube).

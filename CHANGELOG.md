@@ -22,3 +22,10 @@
   - *Vignette & Mưa đêm nhẹ:* Phủ vignette toàn tập + vệt mưa chéo SVG cho cảnh đêm ngoài trời.
   - *Thẻ mốc thời gian (`time_stamp`):* Hiển thị gọn 2.8s đầu cảnh ở các mốc bước ngoặt.
 - Đã chạy test thành công bản `v3` trên 4 cảnh đại diện (`s001`, `s006`, `s007`, `s054` — 0 frame đen), sẵn sàng áp dụng cho Tập 02.
+
+## v4.2 (Chuẩn Viết Kịch Bản, Nhịp Ngắt Nghỉ 5 Tầng & QA Tiền Kỳ)
+- **Cấu trúc kể chuyện & Cảm xúc:** Chuẩn hóa Cold Open (`00:00–00:45` + nhịp màn đen), chiều sâu nhân vật đa chiều có chi tiết đối xứng cuối tập, và Ending không giảng đạo / không đọc hotline bằng giọng nói (chốt bằng khoảng lặng màn đen `3.5s–4.0s`, đưa hotline sang Mô tả & Comment ghim).
+- **Hệ thống 5 tầng `pause_after_sec`:** Khóa bắt buộc 5 tầng nhịp nghỉ từ `0.3s` (ping-pong căng thẳng) tới `4.0s` (khoảng lặng đỉnh điểm), cấm để phẳng `0.5s`.
+- **Thoại & Phiên âm VieNeu-TTS v3:** Bổ sung trường `tts_text` dùng dấu `…`/dấu phẩy tạo nhịp thở, thuần Việt hóa thuật ngữ nước ngoài (`Cục Xuất nhập cảnh`, `thẻ ngoại kiều`, `nợ cờ bạc`), phiên âm tên riêng (`Sato` → `Xa-tô`) và tránh câu quá cụt 1–2 âm tiết.
+- **Phân vai giọng nữ (`voice_pitch_profile`) & BGM Drop:** Chuẩn hóa 5 profile pitch-shift từ giọng `Trúc Ly` (`nv_nu_ban`, `nv_me_trung_nien`, `nv_chi_moi_gioi`, `nv_hang_xom`, `nv_em_gai_tre`), dọn sạch `voice_map` thừa, và chuẩn hóa BGM Drop (`bgm: null` theo cảnh).
+- **QA Tiền Kỳ & Thumbnail YouTube:** Bổ sung checklist toán học/timeline, liên tục `night_overlay`, cấm mưa SVG trong phòng kín, ẩn phụ đề ở `silent: true`, kiểm tra độ cao chớp mắt/giọt nước mắt Remotion, và chuẩn Thumbnail ảnh thực tế điện ảnh.
